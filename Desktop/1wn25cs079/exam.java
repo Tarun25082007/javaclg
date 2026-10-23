@@ -28,7 +28,7 @@
     public void writeexam() {
         System.out.println("Medical student , name = "+name+",usn = "+usn);
     }
-}public class exam  {
+}public class exam  {                                k
     public static void main(String[] args) {
         EngineeringStudent Es = new EngineeringStudent("gopal",127);
         Es.displaydetails();
