@@ -1,54 +1,77 @@
-abstract class EnergySource {
-    int sourceId;
-    String sourceName;
-    double energyGenerated;
+ 
+ interface ParkingCharge {
+    double calculateCharge();
+    void displayParkingDetails();
+}
 
-    EnergySource(int id, String name, double energy) {
-        sourceId = id;
-        sourceName = name;
-        energyGenerated = energy;
-    }
+class VehicleParking {
+    String vehicleNumber;
+    String vehicleType;
+    int parkingHours;
 
-    abstract double calculateEfficiency();
-
-    void display() {
-        System.out.println("Source ID: " + sourceId);
-        System.out.println("Source Name: " + sourceName);
-        System.out.println("Energy Generated: " + energyGenerated);
-        System.out.println("Efficiency: " + calculateEfficiency() + "%");
+    public VehicleParking(String vehicleNumber, String vehicleType, int parkingHours) {
+        this.vehicleNumber = vehicleNumber;
+        this.vehicleType = vehicleType;
+        this.parkingHours = parkingHours;
     }
 }
 
-class Solar extends EnergySource {
-    Solar(int id, String name, double energy) {
-        super(id, name, energy);
+class TwoWheeler extends VehicleParking implements ParkingCharge {
+    public TwoWheeler(String vehicleNumber, int parkingHours) {
+        super(vehicleNumber, "Two Wheeler", parkingHours);
     }
 
-    double calculateEfficiency() {
-        return (energyGenerated / 5000) * 100;
+    @Override
+    public double calculateCharge() {
+        if (parkingHours <= 2) {
+            return 20.0;
+        } else {
+            return 20.0 + ((parkingHours - 2) * 10.0);
+        }
+    }
+
+    @Override
+    public void displayParkingDetails() {
+        System.out.println("Vehicle Number: " + vehicleNumber);
+        System.out.println("Vehicle Type: " + vehicleType);
+        System.out.println("Parking Hours: " + parkingHours + " hrs");
+        System.out.println("Total Parking Charge: Rs. " + calculateCharge());
+        System.out.println("-----------------------------------");
     }
 }
 
-class Wind extends EnergySource {
-    Wind(int id, String name, double energy) {
-        super(id, name, energy);
+class FourWheeler extends VehicleParking implements ParkingCharge {
+    public FourWheeler(String vehicleNumber, int parkingHours) {
+        super(vehicleNumber, "Four Wheeler", parkingHours);
     }
 
-    double calculateEfficiency() {
-        return (energyGenerated / 8000) * 100;
+    @Override
+    public double calculateCharge() {
+        if (parkingHours <= 2) {
+            return 50.0; // Flat base rate for the first 2 hours
+        } else {
+            return 50.0 + ((parkingHours - 2) * 30.0);
+        }
+    } // <-- Added missing closing brace here
+
+    @Override
+    public void displayParkingDetails() {
+        System.out.println("Vehicle Number: " + vehicleNumber);
+        System.out.println("Vehicle Type: " + vehicleType);
+        System.out.println("Parking Hours: " + parkingHours + " hrs");
+        System.out.println("Total Parking Charge: Rs. " + calculateCharge());
+        System.out.println("-----------------------------------");
     }
 }
 
-public class Main {
+public class ParkingManagementSystem {
     public static void main(String[] args) {
-        EnergySource e;
+        ParkingCharge parkingRef;
 
-        e = new Solar(101, "Solar Energy", 4000);
-        e.display();
+        parkingRef = new TwoWheeler("KA-01-AB-1234", 5);
+        parkingRef.displayParkingDetails();
 
-        System.out.println();
-
-        e = new Wind(102, "Wind Energy", 6000);
-        e.display();
+        parkingRef = new FourWheeler("KA-05-CD-5678", 4);
+        parkingRef.displayParkingDetails();
     }
 }
